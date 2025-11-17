@@ -1,0 +1,167 @@
+:root {
+  color-scheme: light dark;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background-color: #050b12;
+  color: #f5f7fa;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body[data-theme="light"] {
+  background: linear-gradient(180deg, #f8fbff 0%, #e3edf7 100%);
+  color: #10243b;
+}
+
+body[data-theme="dark"] {
+  background: radial-gradient(circle at top, #1a2a3a, #050b12);
+  color: #eaf1ff;
+}
+
+.app-header,
+.app-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.app-footer {
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.theme-toggle {
+  font-size: 1.35rem;
+  background: none;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-1px);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.app-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 6vw, 6rem) clamp(1.5rem, 5vw, 4rem);
+}
+
+.hero {
+  display: grid;
+  gap: clamp(2rem, 6vw, 5rem);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  width: min(1080px, 100%);
+}
+
+.hero-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  margin: 0;
+  line-height: 1.1;
+}
+
+.hero-subtitle {
+  margin: 0;
+  font-size: 1.1rem;
+  max-width: 30ch;
+  opacity: 0.85;
+}
+
+.hero-cta {
+  align-self: flex-start;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #4f46e5, #a855f7);
+  color: white;
+  box-shadow: 0 18px 30px rgba(79, 70, 229, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 24px 40px rgba(79, 70, 229, 0.35);
+}
+
+.hero-showcase {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+body[data-theme="light"] .hero-showcase {
+  background-color: rgba(255, 255, 255, 0.65);
+  border-color: rgba(79, 70, 229, 0.15);
+}
+
+.greeting-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.greeting-card {
+  border-radius: 18px;
+  padding: 1.25rem;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(248, 250, 252, 0.12);
+  text-align: center;
+  min-height: 100px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+body[data-theme="light"] .greeting-card {
+  background: rgba(79, 70, 229, 0.08);
+  border-color: rgba(79, 70, 229, 0.25);
+}
+
+.greeting-card:hover {
+  transform: translateY(-2px);
+  background-color: rgba(79, 70, 229, 0.25);
+}
+
+@media (max-width: 640px) {
+  .app-header,
+  .app-footer {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .theme-toggle {
+    align-self: stretch;
+  }
+}
